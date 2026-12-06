@@ -49,9 +49,12 @@ uv run pytest -m integration     # live API tests, needs MOJEEK_API_KEY
 
 ## Releasing
 
-Bump `version` in `pyproject.toml`, then push a `vX.Y.Z` tag. The `Release` workflow
-publishes to PyPI via [trusted publishing](https://docs.pypi.org/trusted-publishers/)
-(configure the `pypi` environment and the trusted publisher on PyPI first).
+Bump `version` in `pyproject.toml`, then push a matching `vX.Y.Z` tag. The `Release`
+workflow checks that the tag matches the project version, builds the distributions, and
+publishes to PyPI via [trusted publishing](https://docs.pypi.org/trusted-publishers/).
+Before the first release, create a GitHub environment named `pypi` and configure a PyPI
+trusted publisher for owner `joaofig`, repository `mojeek-haystack`, workflow file
+`.github/workflows/release.yml`, and environment `pypi`.
 
 ## License
 
